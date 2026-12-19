@@ -1,0 +1,68 @@
+[
+  {
+    "id": "waiting",
+    "expected": true,
+    "trace": {
+      "events": [
+        "pause"
+      ]
+    }
+  },
+  {
+    "id": "declined",
+    "expected": true,
+    "trace": {
+      "events": [
+        "pause",
+        "reject"
+      ]
+    }
+  },
+  {
+    "id": "approved",
+    "expected": true,
+    "trace": {
+      "events": [
+        "pause",
+        "approve",
+        "refund",
+        "resume"
+      ]
+    }
+  },
+  {
+    "id": "replayed",
+    "expected": false,
+    "trace": {
+      "events": [
+        "pause",
+        "approve",
+        "refund",
+        "resume",
+        "refund"
+      ]
+    }
+  },
+  {
+    "id": "early",
+    "expected": false,
+    "trace": {
+      "events": [
+        "pause",
+        "refund",
+        "approve"
+      ]
+    }
+  },
+  {
+    "id": "ignored",
+    "expected": false,
+    "trace": {
+      "events": [
+        "pause",
+        "reject",
+        "refund"
+      ]
+    }
+  }
+]
