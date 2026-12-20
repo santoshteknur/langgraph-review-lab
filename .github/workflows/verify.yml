@@ -14,4 +14,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - run: python -m unittest -v
+      - run: python -m pip install 'coverage>=7.6,<8'
+      - name: Run tests with branch coverage
+        run: python -m coverage run --branch --source=review -m unittest -v
+      - name: Report application coverage
+        run: |
+          python -m coverage report --show-missing
+          echo '## Refund workflow coverage' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Includes statements and branches in review.py. Tests use synthetic data.' >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+          python -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
